@@ -5,9 +5,9 @@ Imports projetakip.Services
 Namespace Forms
     Public Class MainForm
         Private oturumuAcmisKullanici As Kullanici
-        Private isService As New IsService()
-        Private WithEvents dgvIsler As DataGridView
-        Private WithEvents btnIsEkle As Button
+        Private gorevService As New GorevService()
+        Private WithEvents dgvGorevler As DataGridView
+        Private WithEvents btnGorevEkle As Button
         Private WithEvents btnDuzenle As Button
         Private WithEvents btnSil As Button
         Private WithEvents btnRaporlar As Button
@@ -29,8 +29,8 @@ Namespace Forms
         End Sub
         
         Private Sub OlusturKontroller()
-            dgvIsler = New DataGridView() With {.Location = New Point(12, 80), .Size = New Size(Me.ClientSize.Width - 24, Me.ClientSize.Height - 120), .Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right}
-            btnIsEkle = New Button() With {.Text = "İş Ekle", .Location = New Point(12, 50), .Size = New Size(100, 24)}
+            dgvGorevler = New DataGridView() With {.Location = New Point(12, 80), .Size = New Size(Me.ClientSize.Width - 24, Me.ClientSize.Height - 120), .Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right}
+            btnGorevEkle = New Button() With {.Text = "Görev Ekle", .Location = New Point(12, 50), .Size = New Size(100, 24)}
             btnDuzenle = New Button() With {.Text = "Düzenle", .Location = New Point(118, 50), .Size = New Size(100, 24)}
             btnSil = New Button() With {.Text = "Sil", .Location = New Point(224, 50), .Size = New Size(100, 24)}
             btnRaporlar = New Button() With {.Text = "Raporlar", .Location = New Point(330, 50), .Size = New Size(100, 24)}
@@ -38,44 +38,44 @@ Namespace Forms
             lblKullaniciAdi = New Label() With {.Text = "Kullanıcı:", .Font = New Font("Arial", 10, FontStyle.Bold), .Location = New Point(12, 9), .Size = New Size(300, 20)}
             
             Me.Controls.Add(lblKullaniciAdi)
-            Me.Controls.Add(btnIsEkle)
+            Me.Controls.Add(btnGorevEkle)
             Me.Controls.Add(btnDuzenle)
             Me.Controls.Add(btnSil)
             Me.Controls.Add(btnRaporlar)
             Me.Controls.Add(btnCikis)
-            Me.Controls.Add(dgvIsler)
+            Me.Controls.Add(dgvGorevler)
         End Sub
         
         Private Sub VerileriYukle()
-            dgvIsler.DataSource = isService.KullaniciIsleri(oturumuAcmisKullanici.KullaniciID)
+            dgvGorevler.DataSource = gorevService.KullaniciGorevleri(oturumuAcmisKullanici.KullaniciID)
         End Sub
         
-        Private Sub btnIsEkle_Click(sender As Object, e As EventArgs) Handles btnIsEkle.Click
-            Dim frm As New IsEkleGuncelleForm(oturumuAcmisKullanici.KullaniciID, 0, Me)
+        Private Sub btnGorevEkle_Click(sender As Object, e As EventArgs) Handles btnGorevEkle.Click
+            Dim frm As New GorevEkleGuncelleForm(oturumuAcmisKullanici.KullaniciID, 0, Me)
             frm.ShowDialog()
             VerileriYukle()
         End Sub
         
         Private Sub btnDuzenle_Click(sender As Object, e As EventArgs) Handles btnDuzenle.Click
-            If dgvIsler.SelectedRows.Count = 0 Then
-                MessageBox.Show("Lütfen bir iş seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            If dgvGorevler.SelectedRows.Count = 0 Then
+                MessageBox.Show("Lütfen bir görev seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return
             End If
-            Dim isID As Integer = CInt(dgvIsler.SelectedRows(0).Cells(0).Value)
-            Dim frm As New IsEkleGuncelleForm(oturumuAcmisKullanici.KullaniciID, isID, Me)
+            Dim gorevID As Integer = CInt(dgvGorevler.SelectedRows(0).Cells(0).Value)
+            Dim frm As New GorevEkleGuncelleForm(oturumuAcmisKullanici.KullaniciID, gorevID, Me)
             frm.ShowDialog()
             VerileriYukle()
         End Sub
         
         Private Sub btnSil_Click(sender As Object, e As EventArgs) Handles btnSil.Click
-            If dgvIsler.SelectedRows.Count = 0 Then
-                MessageBox.Show("Lütfen bir iş seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            If dgvGorevler.SelectedRows.Count = 0 Then
+                MessageBox.Show("Lütfen bir görev seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return
             End If
-            Dim isID As Integer = CInt(dgvIsler.SelectedRows(0).Cells(0).Value)
-            If MessageBox.Show("Bu işi silmek istediğinizden emin misiniz?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
-                If isService.IsSil(isID) Then
-                    MessageBox.Show("İş başarılı şekilde silindi!", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Dim gorevID As Integer = CInt(dgvGorevler.SelectedRows(0).Cells(0).Value)
+            If MessageBox.Show("Bu görevi silmek istediğinizden emin misiniz?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
+                If gorevService.GorevSil(gorevID) Then
+                    MessageBox.Show("Görev başarılı şekilde silindi!", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information)
                     VerileriYukle()
                 End If
             End If

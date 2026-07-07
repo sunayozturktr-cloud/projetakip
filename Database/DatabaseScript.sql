@@ -17,11 +17,11 @@ CREATE TABLE Kullanicilar (
 );
 GO
 
--- İşler Tablosu
-CREATE TABLE Isler (
-    IsID INT PRIMARY KEY IDENTITY(1,1),
-    IsBasligi NVARCHAR(200) NOT NULL,
-    IsAciklamasi NVARCHAR(MAX),
+-- Görevler Tablosu
+CREATE TABLE Gorevler (
+    GorevID INT PRIMARY KEY IDENTITY(1,1),
+    GorevBasligi NVARCHAR(200) NOT NULL,
+    GorevAciklamasi NVARCHAR(MAX),
     KullaniciID INT NOT NULL,
     Durum NVARCHAR(50) DEFAULT 'Yeni',
     Oncelik NVARCHAR(50) DEFAULT 'Orta',
