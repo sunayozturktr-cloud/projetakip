@@ -1,6 +1,5 @@
 Imports System.Data
 Imports projetakip.Database
-Imports projetakip.Models
 
 Namespace Services
     Public Class KullaniciService
